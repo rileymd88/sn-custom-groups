@@ -1,0 +1,60 @@
+{
+  "name": "sn-custom-groups",
+  "version": "1.0.0",
+  "description": "This extension allows you to embed a Qlik Answers assistant in your Qlik Sense app.",
+  "license": "MIT",
+  "author": "Riley MacDonald",
+  "keywords": [
+    "qlik",
+    "nebula",
+    "stardust"
+  ],
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.10.0"
+  },
+  "main": "dist/sn-custom-groups.js",
+  "module": "dist/sn-custom-groups.esm.js",
+  "scripts": {
+    "build": "nebula build --typescript",
+    "lint": "eslint src",
+    "start": "nebula serve",
+    "sense": "nebula build --typescript && nebula sense --meta src/meta.json --minify false --sourcemap true && cd ../extension_build && source bin/activate && python3 build.py extension",
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright show-report test/integration/test-report"
+  },
+  "devDependencies": {
+    "@nebula.js/cli": "5.2.0",
+    "@nebula.js/cli-build": "5.2.0",
+    "@nebula.js/cli-sense": "5.2.0",
+    "@nebula.js/cli-serve": "5.2.0",
+    "@playwright/test": "^1.28.1",
+    "@qlik/eslint-config": "0.4.9",
+    "@qlik/eslint-config-react": "0.1.0",
+    "@qlik/prettier-config": "0.3.0",
+    "@qlik/tsconfig": "0.1.6",
+    "eslint": "7.27.0",
+    "eslint-config-airbnb-base": "14.2.1",
+    "eslint-plugin-import": "2.23.4",
+    "eslint-plugin-mocha": "9.0.0"
+  },
+  "peerDependencies": {
+    "@nebula.js/stardust": ">=5.0.0"
+  },
+  "dependencies": {
+    "@babel/preset-typescript": "^7.24.7",
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "@mui/icons-material": "^6.1.0",
+    "@mui/material": "^6.1.0",
+    "@qlik-trial/sprout": "^3.29.0",
+    "@rollup/plugin-typescript": "^11.1.6",
+    "@types/react": "^18.3.7",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.2"
+  }
+}

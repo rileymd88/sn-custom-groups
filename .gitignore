@@ -1,0 +1,7 @@
+node_modules
+dist
+sn-custom-groups-ext
+.claude
+package-lock.json
+*.zip
+.DS_Store
